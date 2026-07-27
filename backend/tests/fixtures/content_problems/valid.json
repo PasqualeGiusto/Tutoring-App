@@ -1,0 +1,31 @@
+{
+  "id": "fixture_quad_01",
+  "topic_id": "quadratics",
+  "statement": "Solve x^2 - 5x + 6 = 0 by factoring.",
+  "difficulty": 1,
+  "variables": ["x"],
+  "assumptions": {"x": {"real": true}},
+  "estimated_minutes": 10,
+  "final_form": "solved_for:x",
+  "chain": [
+    {
+      "id": "factor",
+      "expr": "(x-2)(x-3)=0",
+      "alternates": ["(x-3)(x-2)=0"],
+      "known_errors": [
+        {
+          "expr": "(x+2)(x+3)=0",
+          "message": "Check your signs: to factor x^2 - 5x + 6, you need two numbers that multiply to +6 and add to -5, so both should be negative (-2 and -3), not positive."
+        }
+      ],
+      "description": "Factor the quadratic into two binomials."
+    },
+    {
+      "id": "solve",
+      "expr": "x=2 or x=3",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Apply the zero product property to each factor."
+    }
+  ]
+}
