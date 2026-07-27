@@ -1,0 +1,26 @@
+{
+  "id": "fixture_broken_chain",
+  "topic_id": "quadratics",
+  "statement": "Solve x^2 - 5x + 6 = 0 by factoring.",
+  "difficulty": 1,
+  "variables": ["x"],
+  "assumptions": {"x": {"real": true}},
+  "estimated_minutes": 10,
+  "final_form": "solved_for:x",
+  "chain": [
+    {
+      "id": "factor",
+      "expr": "(x-2)(x-3)=0",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Factor the quadratic into two binomials."
+    },
+    {
+      "id": "solve",
+      "expr": "x=1 or x=4",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Deliberately wrong roots -- does not follow from the factored step."
+    }
+  ]
+}
