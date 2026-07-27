@@ -1,0 +1,4 @@
+sympy
+pytest
+fastapi
+uvicorn[standard]

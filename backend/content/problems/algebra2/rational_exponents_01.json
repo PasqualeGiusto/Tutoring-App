@@ -1,0 +1,25 @@
+{
+  "id": "rational_exponents_01",
+  "statement": "Evaluate 9^(3/2).",
+  "variables": [],
+  "assumptions": {},
+  "chain": [
+    {
+      "id": "evaluate",
+      "expr": "27",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "3",
+          "message": "9^(3/2) means (9^(1/2))^3 = 3^3 = 27, not just 9^(1/2) = 3 -- the exponent's numerator (the power of 3) still needs to be applied."
+        },
+        {
+          "expr": "13.5",
+          "message": "The exponent 3/2 is not a multiplier -- 9^(3/2) = (sqrt(9))^3 = 27, not 9*3/2."
+        }
+      ],
+      "description": "9^(3/2) = (sqrt(9))^3 = 3^3 = 27."
+    }
+  ],
+  "final_form": null
+}

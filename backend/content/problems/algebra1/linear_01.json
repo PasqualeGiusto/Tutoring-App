@@ -1,0 +1,33 @@
+{
+  "id": "linear_01",
+  "statement": "Solve 2x + 4 = 10.",
+  "variables": ["x"],
+  "assumptions": {"x": {"real": true}},
+  "chain": [
+    {
+      "id": "subtract",
+      "expr": "2x=6",
+      "alternates": ["4=10-2x"],
+      "known_errors": [
+        {
+          "expr": "2x=14",
+          "message": "Did you add 4 to both sides instead of subtracting it? Subtracting 4 from 10 gives 6, not 14."
+        }
+      ],
+      "description": "Subtract 4 from both sides."
+    },
+    {
+      "id": "divide",
+      "expr": "x=3",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "x=5",
+          "message": "It looks like the '+4' was dropped rather than subtracted -- 2x + 4 = 10 needs 4 subtracted from both sides before dividing."
+        }
+      ],
+      "description": "Divide both sides by 2."
+    }
+  ],
+  "final_form": "solved_for:x"
+}

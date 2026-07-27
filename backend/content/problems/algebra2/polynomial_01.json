@@ -1,0 +1,21 @@
+{
+  "id": "polynomial_01",
+  "statement": "Factor x^3 - 6x^2 + 11x - 6 completely.",
+  "variables": ["x"],
+  "assumptions": {"x": {"real": true}},
+  "chain": [
+    {
+      "id": "factor",
+      "expr": "(x-1)(x-2)(x-3)",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "(x-1)(x-2)(x-4)",
+          "message": "Check by expanding: (x-1)(x-2)(x-4) does not multiply back out to x^3 - 6x^2 + 11x - 6. Try x=3 in the original polynomial -- it should equal zero if (x-3) is a factor."
+        }
+      ],
+      "description": "Find the roots (try small integer factors of -6: 1, 2, 3 all work) and write as a product of linear factors."
+    }
+  ],
+  "final_form": "factored"
+}

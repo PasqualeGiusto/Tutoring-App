@@ -1,0 +1,25 @@
+{
+  "id": "exponents_01",
+  "statement": "Simplify 2x^3 * 3x^2.",
+  "variables": ["x"],
+  "assumptions": {"x": {"real": true}},
+  "chain": [
+    {
+      "id": "simplify",
+      "expr": "6x^5",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "6x^6",
+          "message": "When multiplying like bases, add the exponents: 3 + 2 = 5, not 6."
+        },
+        {
+          "expr": "5x^5",
+          "message": "The coefficients multiply (2*3 = 6); only the exponents add. The coefficient should be 6, not 5."
+        }
+      ],
+      "description": "Multiply the coefficients and add the exponents of the like base."
+    }
+  ],
+  "final_form": "simplified"
+}

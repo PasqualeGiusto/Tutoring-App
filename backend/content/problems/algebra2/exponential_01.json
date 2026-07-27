@@ -1,0 +1,28 @@
+{
+  "id": "exponential_01",
+  "statement": "Solve 2^(x+1) = 8.",
+  "variables": ["x"],
+  "assumptions": {"x": {"real": true}},
+  "chain": [
+    {
+      "id": "equate_exponents",
+      "expr": "x+1=3",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "x+1=8",
+          "message": "Once both sides have the same base, you can equate the exponents: x+1 = 3, not x+1 = 8."
+        }
+      ],
+      "description": "Rewrite 8 as 2^3, then since the bases are equal, set the exponents equal."
+    },
+    {
+      "id": "solve",
+      "expr": "x=2",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Subtract 1 from both sides."
+    }
+  ],
+  "final_form": "solved_for:x"
+}

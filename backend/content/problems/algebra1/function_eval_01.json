@@ -1,0 +1,21 @@
+{
+  "id": "function_eval_01",
+  "statement": "Given f(x) = -2x + 5, find f(-3).",
+  "variables": ["x"],
+  "assumptions": {"x": {"real": true}},
+  "chain": [
+    {
+      "id": "evaluate",
+      "expr": "11",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "-1",
+          "message": "Two negatives multiply to a positive: -2 * -3 = 6, so f(-3) = 6 + 5 = 11, not -1."
+        }
+      ],
+      "description": "Substitute x = -3 into -2x + 5 and evaluate."
+    }
+  ],
+  "final_form": null
+}

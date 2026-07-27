@@ -1,0 +1,49 @@
+{
+  "id": "logarithmic_01",
+  "statement": "Solve log(x) + log(x-3) = 1 (base 10). Remember to check for extraneous solutions.",
+  "variables": ["x"],
+  "assumptions": {"x": {"real": true}},
+  "chain": [
+    {
+      "id": "combine_logs",
+      "expr": "log(x*(x-3),10)=1",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Combine the logs: log(a) + log(b) = log(a*b)."
+    },
+    {
+      "id": "exponentiate",
+      "expr": "x*(x-3)=10",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Rewrite in exponential form: if log(A) = 1, then A = 10^1 = 10."
+    },
+    {
+      "id": "standard_form",
+      "expr": "x^2-3x-10=0",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Distribute and move everything to one side."
+    },
+    {
+      "id": "factor",
+      "expr": "(x-5)(x+2)=0",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Factor the quadratic."
+    },
+    {
+      "id": "solve",
+      "expr": "x=5",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "x=5 or x=-2",
+          "message": "x=-2 is extraneous: log(x) and log(x-3) both require x > 3, and x=-2 makes both logs undefined. Only x=5 is a valid solution."
+        }
+      ],
+      "description": "The zero product property gives x=5 or x=-2, but x=-2 makes log(x) undefined -- reject it. Only x=5 is valid."
+    }
+  ],
+  "final_form": "solved_for:x"
+}

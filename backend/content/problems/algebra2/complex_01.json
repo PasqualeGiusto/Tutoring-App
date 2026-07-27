@@ -1,0 +1,28 @@
+{
+  "id": "complex_01",
+  "statement": "Solve x^2 + 4 = 0. Use I for the imaginary unit.",
+  "variables": ["x"],
+  "assumptions": {"x": {}},
+  "chain": [
+    {
+      "id": "isolate",
+      "expr": "x^2=-4",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Subtract 4 from both sides."
+    },
+    {
+      "id": "solve",
+      "expr": "x=2*I or x=-2*I",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "x=4 or x=-4",
+          "message": "sqrt(-4) is not a real number -- it's 2i. Taking the square root of a negative number introduces the imaginary unit I, not a sign on a real number."
+        }
+      ],
+      "description": "Take the square root of both sides: sqrt(-4) = sqrt(4)*sqrt(-1) = 2i."
+    }
+  ],
+  "final_form": "solved_for:x"
+}

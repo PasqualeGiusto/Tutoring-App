@@ -1,0 +1,52 @@
+{
+  "id": "system_quadratic_01",
+  "statement": "Find the x-values where y = x^2 and y = 2x + 3 intersect.",
+  "variables": ["x"],
+  "assumptions": {"x": {"real": true}},
+  "chain": [
+    {
+      "id": "set_equal",
+      "expr": "x^2=2x+3",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Since both expressions equal y, set them equal to each other."
+    },
+    {
+      "id": "standard_form",
+      "expr": "x^2-2x-3=0",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "x^2+2x-3=0",
+          "message": "Moving 2x+3 to the left side flips both signs: x^2 - 2x - 3 = 0, not x^2 + 2x - 3 = 0."
+        }
+      ],
+      "description": "Move everything to one side."
+    },
+    {
+      "id": "factor",
+      "expr": "(x-3)(x+1)=0",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "(x+3)(x-1)=0",
+          "message": "Check the signs: (x+3)(x-1) expands to x^2+2x-3, not x^2-2x-3. You need factors that multiply to -3 and add to -2, which are -3 and +1."
+        }
+      ],
+      "description": "Factor the quadratic."
+    },
+    {
+      "id": "solve",
+      "expr": "x=3 or x=-1",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "x=3 or x=1",
+          "message": "Check the sign on the second root: from (x+1)=0, x=-1, not x=1."
+        }
+      ],
+      "description": "Apply the zero product property."
+    }
+  ],
+  "final_form": "solved_for:x"
+}

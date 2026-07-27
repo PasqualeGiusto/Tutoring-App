@@ -1,0 +1,59 @@
+{
+  "id": "systems_01",
+  "statement": "Solve the system: x + y = 5 and x - y = 1 (by substitution).",
+  "variables": ["x", "y"],
+  "assumptions": {"x": {"real": true}, "y": {"real": true}},
+  "chain": [
+    {
+      "id": "isolate_y",
+      "expr": "y=5-x",
+      "alternates": ["y=-x+5"],
+      "known_errors": [],
+      "description": "Solve the first equation for y."
+    },
+    {
+      "id": "substitute",
+      "expr": "2x-5=1",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "x-5-x=1",
+          "message": "When you distribute the negative sign across (5-x), both terms flip: -(5-x) = -5 + x, not -5 - x."
+        }
+      ],
+      "description": "Substitute y = 5 - x into the second equation and simplify."
+    },
+    {
+      "id": "add",
+      "expr": "2x=6",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Add 5 to both sides."
+    },
+    {
+      "id": "solve_x",
+      "expr": "x=3",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "x=6",
+          "message": "It looks like the last step (dividing by 2) was skipped -- 2x = 6 means x = 3, not x = 6."
+        }
+      ],
+      "description": "Divide both sides by 2."
+    },
+    {
+      "id": "back_substitute",
+      "expr": "y=2",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "y=3",
+          "message": "Substituting x = 3 into y = 5 - x gives y = 5 - 3 = 2, not 3."
+        }
+      ],
+      "description": "Substitute x = 3 back into y = 5 - x to find y."
+    }
+  ],
+  "final_form": "solved_for:y"
+}

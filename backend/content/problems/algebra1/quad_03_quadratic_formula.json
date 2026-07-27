@@ -1,0 +1,21 @@
+{
+  "id": "quad_03_quadratic_formula",
+  "statement": "Solve 2x^2 - 4x - 3 = 0 using the quadratic formula.",
+  "variables": ["x"],
+  "assumptions": {"x": {"real": true}},
+  "chain": [
+    {
+      "id": "solve",
+      "expr": "x=1+sqrt(10)/2 or x=1-sqrt(10)/2",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "x=(4+sqrt(40))/2 or x=(4-sqrt(40))/2",
+          "message": "The denominator of the quadratic formula is 2a = 2(2) = 4, not 2."
+        }
+      ],
+      "description": "Substitute a=2, b=-4, c=-3 into x = (-b +/- sqrt(b^2-4ac)) / (2a) and simplify."
+    }
+  ],
+  "final_form": "simplified"
+}

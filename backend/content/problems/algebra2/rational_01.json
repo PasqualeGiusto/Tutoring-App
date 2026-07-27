@@ -1,0 +1,28 @@
+{
+  "id": "rational_01",
+  "statement": "Solve (x+1)/(x-3) = 5/(x-3).",
+  "variables": ["x"],
+  "assumptions": {"x": {"real": true}},
+  "chain": [
+    {
+      "id": "equate_numerators",
+      "expr": "x+1=5",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "x+1=5*(x-3)",
+          "message": "The denominators are already the same (x-3), so you can equate the numerators directly -- no cross-multiplication needed here."
+        }
+      ],
+      "description": "Since both sides have the same denominator, the numerators must be equal."
+    },
+    {
+      "id": "solve",
+      "expr": "x=4",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Subtract 1 from both sides. (Check: x=4 does not make the denominator zero, so it's valid.)"
+    }
+  ],
+  "final_form": "solved_for:x"
+}

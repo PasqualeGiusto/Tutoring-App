@@ -1,0 +1,25 @@
+{
+  "id": "sequence_01",
+  "statement": "Write a simplified formula for the nth term of the arithmetic sequence 3, 7, 11, 15, ... (first term 3, common difference 4).",
+  "variables": ["n"],
+  "assumptions": {"n": {"real": true}},
+  "chain": [
+    {
+      "id": "formula",
+      "expr": "4n-1",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "4n-4",
+          "message": "a_n = a_1 + (n-1)d = 3 + (n-1)(4) = 3 + 4n - 4 = 4n - 1 -- the +3 was dropped when combining constants."
+        },
+        {
+          "expr": "4n+1",
+          "message": "a_n = 3 + (n-1)(4) = 4n - 1, not 4n + 1 -- check the sign when distributing (n-1)(4)."
+        }
+      ],
+      "description": "a_n = a_1 + (n-1)d = 3 + (n-1)(4), simplified."
+    }
+  ],
+  "final_form": "simplified"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "quad_02_completing_square",
+  "statement": "Solve x^2 + 6x + 5 = 0 by completing the square.",
+  "variables": ["x"],
+  "assumptions": {"x": {"real": true}},
+  "chain": [
+    {
+      "id": "move_constant",
+      "expr": "x^2+6x=-5",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Move the constant term to the right side."
+    },
+    {
+      "id": "complete_square",
+      "expr": "x^2+6x+9=4",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "x^2+6x+9=-5",
+          "message": "Whatever you add to complete the square on the left, you must add to the right side too: -5 + 9 = 4, not -5."
+        }
+      ],
+      "description": "Add (6/2)^2 = 9 to both sides."
+    },
+    {
+      "id": "factor_square",
+      "expr": "(x+3)^2=4",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Write the left side as a perfect square."
+    },
+    {
+      "id": "square_root",
+      "expr": "x+3=2 or x+3=-2",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "x+3=4",
+          "message": "Taking the square root of both sides of (x+3)^2 = 4 gives x + 3 = ±2, not x + 3 = 4."
+        }
+      ],
+      "description": "Take the square root of both sides (don't forget both roots)."
+    },
+    {
+      "id": "solve",
+      "expr": "x=-1 or x=-5",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Subtract 3 from both sides."
+    }
+  ],
+  "final_form": "solved_for:x"
+}
