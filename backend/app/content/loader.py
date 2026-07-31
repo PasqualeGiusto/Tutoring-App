@@ -119,8 +119,13 @@ def load_problem_file(path: Union[str, Path]) -> Problem:
 def load_all_problems(root: Union[str, Path] = DEFAULT_PROBLEMS_ROOT) -> dict:
     problems: dict = {}
     sources: dict = {}
-    for path in sorted(Path(root).rglob("*.json")):
-        if "_drafts" in path.parts:
+    root = Path(root)
+    for path in sorted(root.rglob("*.json")):
+        # Skip a _drafts/ subdirectory found while scanning a broader root
+        # (e.g. the default content/problems/) -- but not when root itself
+        # points directly at _drafts/, which is exactly how drafts get
+        # reviewed before promotion.
+        if "_drafts" in path.relative_to(root).parts[:-1]:
             continue
         problem = load_problem_file(path)
         if problem.id in problems:

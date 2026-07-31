@@ -109,6 +109,21 @@ def test_load_all_problems_builds_id_index_and_skips_drafts(tmp_path):
     assert set(registry) == {"fixture_quad_01"}
 
 
+def test_load_all_problems_pointed_directly_at_a_drafts_dir_still_loads(tmp_path):
+    # Reviewing drafts before promotion means running the loader/validator
+    # with --root pointed AT _drafts/ itself -- that must not skip
+    # everything just because "_drafts" appears in the root's own name.
+    from app.content.loader import load_all_problems
+
+    drafts_root = tmp_path / "problems" / "_drafts"
+    drafts_root.mkdir(parents=True)
+    shutil.copy(FIXTURES / "valid.json", drafts_root / "draft_copy.json")
+
+    registry = load_all_problems(drafts_root)
+
+    assert set(registry) == {"fixture_quad_01"}
+
+
 def test_duplicate_ids_raise(tmp_path):
     from app.content.loader import load_all_problems
 

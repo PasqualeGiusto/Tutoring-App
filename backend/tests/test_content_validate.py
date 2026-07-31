@@ -95,6 +95,21 @@ def test_validate_all_skips_drafts(tmp_path):
     assert results[0].problem_id == "fixture_quad_01"
 
 
+def test_validate_all_pointed_directly_at_a_drafts_dir_still_validates(tmp_path):
+    # Same fix as the loader's: pointing --root AT _drafts/ (the pre-
+    # promotion review workflow) must not skip everything.
+    from app.content.validate import validate_all
+
+    drafts_root = tmp_path / "problems" / "_drafts"
+    drafts_root.mkdir(parents=True)
+    shutil.copy(FIXTURES / "valid.json", drafts_root / "draft_copy.json")
+
+    results = validate_all(root=drafts_root, topics_file=TOPICS_FILE)
+
+    assert len(results) == 1
+    assert results[0].problem_id == "fixture_quad_01"
+
+
 def test_main_exits_nonzero_on_any_failure(tmp_path, capsys):
     from app.content.validate import main
 

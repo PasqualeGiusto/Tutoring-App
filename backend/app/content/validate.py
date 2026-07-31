@@ -184,9 +184,12 @@ def validate_all(
     diagrams_root: Path = DEFAULT_DIAGRAMS_ROOT,
 ) -> list:
     topic_ids = _load_topic_ids(Path(topics_file))
+    root = Path(root)
     results = []
-    for path in sorted(Path(root).rglob("*.json")):
-        if "_drafts" in path.parts:
+    for path in sorted(root.rglob("*.json")):
+        # See loader.py's load_all_problems for why this checks the path
+        # relative to root, not path.parts directly.
+        if "_drafts" in path.relative_to(root).parts[:-1]:
             continue
         try:
             problem = load_problem_file(path)
