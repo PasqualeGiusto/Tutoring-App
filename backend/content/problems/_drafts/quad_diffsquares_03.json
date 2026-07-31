@@ -1,0 +1,40 @@
+{
+  "id": "quad_diffsquares_03",
+  "topic_id": "quadratics",
+  "statement": "Solve 4x^2 - 25 = 0 by factoring.",
+  "statement_latex": null,
+  "difficulty": 2,
+  "variables": [
+    "x"
+  ],
+  "assumptions": {
+    "x": {
+      "real": true
+    }
+  },
+  "estimated_minutes": 9,
+  "final_form": "solved_for:x",
+  "diagram_id": null,
+  "regents_ref": "A.SSE.3a",
+  "chain": [
+    {
+      "id": "factor",
+      "expr": "(2x-5)(2x+5)=0",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "(2x-5)(2x-5)=0",
+          "message": "This isn't a perfect-square trinomial -- a difference of squares a^2 - b^2 factors as (a-b)(a+b), with one plus and one minus."
+        }
+      ],
+      "description": "Recognize the difference of squares and factor."
+    },
+    {
+      "id": "solve",
+      "expr": "x=5/2 or x=-5/2",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Apply the zero product property to each factor."
+    }
+  ]
+}

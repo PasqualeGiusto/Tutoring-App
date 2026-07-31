@@ -1,0 +1,33 @@
+{
+  "id": "quad_formula_01",
+  "topic_id": "quadratics",
+  "statement": "Solve x^2 - 4x - 1 = 0 using the quadratic formula.",
+  "statement_latex": null,
+  "difficulty": 2,
+  "variables": [
+    "x"
+  ],
+  "assumptions": {
+    "x": {
+      "real": true
+    }
+  },
+  "estimated_minutes": 10,
+  "final_form": "simplified",
+  "diagram_id": null,
+  "regents_ref": "A.REI.4b",
+  "chain": [
+    {
+      "id": "solve",
+      "expr": "x=2 + sqrt(5) or x=2 - sqrt(5)",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "x=4 + 2*sqrt(5) or x=4 - 2*sqrt(5)",
+          "message": "The denominator of the quadratic formula is 2a = 2(1) = 2, not 1 -- you divided by a instead of 2a."
+        }
+      ],
+      "description": "Substitute a=1, b=-4, c=-1 into x = (-b +/- sqrt(b^2-4ac)) / (2a) and simplify."
+    }
+  ]
+}

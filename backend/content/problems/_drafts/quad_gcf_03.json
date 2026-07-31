@@ -1,0 +1,52 @@
+{
+  "id": "quad_gcf_03",
+  "topic_id": "quadratics",
+  "statement": "Solve 5x^2 - 15x - 50 = 0 by factoring.",
+  "statement_latex": null,
+  "difficulty": 2,
+  "variables": [
+    "x"
+  ],
+  "assumptions": {
+    "x": {
+      "real": true
+    }
+  },
+  "estimated_minutes": 9,
+  "final_form": "solved_for:x",
+  "diagram_id": null,
+  "regents_ref": "A.REI.4b",
+  "chain": [
+    {
+      "id": "divide_gcf",
+      "expr": "x**2 - 3*x - 10=0",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "x**2 - 3*x - 50=0",
+          "message": "You divided the x^2 and x terms by 5 but not the constant term -- divide every term on both sides by 5."
+        }
+      ],
+      "description": "Divide both sides by the greatest common factor, 5."
+    },
+    {
+      "id": "factor",
+      "expr": "(x-5)(x+2)=0",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "(x+5)(x-2)=0",
+          "message": "You've swapped which root gets which sign -- multiply back out and check against the reduced trinomial."
+        }
+      ],
+      "description": "Factor the reduced trinomial."
+    },
+    {
+      "id": "solve",
+      "expr": "x=5 or x=-2",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Apply the zero product property to each factor."
+    }
+  ]
+}

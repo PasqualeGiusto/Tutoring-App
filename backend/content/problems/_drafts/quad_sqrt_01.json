@@ -1,0 +1,33 @@
+{
+  "id": "quad_sqrt_01",
+  "topic_id": "quadratics",
+  "statement": "Solve x^2 = 49.",
+  "statement_latex": null,
+  "difficulty": 1,
+  "variables": [
+    "x"
+  ],
+  "assumptions": {
+    "x": {
+      "real": true
+    }
+  },
+  "estimated_minutes": 5,
+  "final_form": "solved_for:x",
+  "diagram_id": null,
+  "regents_ref": "A.REI.4b",
+  "chain": [
+    {
+      "id": "solve",
+      "expr": "x=7 or x=-7",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "x=7",
+          "message": "Taking the square root of both sides of x^2 = 49 gives two solutions, x = 7 and x = -7, not just the positive one."
+        }
+      ],
+      "description": "Take the square root of both sides -- remember both roots."
+    }
+  ]
+}

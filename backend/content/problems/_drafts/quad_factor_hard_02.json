@@ -1,0 +1,40 @@
+{
+  "id": "quad_factor_hard_02",
+  "topic_id": "quadratics",
+  "statement": "Solve 3x^2 - 5x - 2 = 0 by factoring.",
+  "statement_latex": null,
+  "difficulty": 3,
+  "variables": [
+    "x"
+  ],
+  "assumptions": {
+    "x": {
+      "real": true
+    }
+  },
+  "estimated_minutes": 12,
+  "final_form": "solved_for:x",
+  "diagram_id": null,
+  "regents_ref": "A.REI.4b",
+  "chain": [
+    {
+      "id": "factor",
+      "expr": "(3x+1)(x-2)=0",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "(3x-1)(x+2)=0",
+          "message": "Multiply that back out: it gives 3x^2 + 5x - 2, not 3x^2 - 5x - 2 -- the sign pattern doesn't match."
+        }
+      ],
+      "description": "Factor using the ac-method."
+    },
+    {
+      "id": "solve",
+      "expr": "x=-1/3 or x=2",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Apply the zero product property to each factor."
+    }
+  ]
+}

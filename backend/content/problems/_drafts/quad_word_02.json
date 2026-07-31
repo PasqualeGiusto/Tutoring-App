@@ -1,0 +1,54 @@
+{
+  "id": "quad_word_02",
+  "topic_id": "quadratics",
+  "statement": "The product of two consecutive positive integers is 132. Find the smaller integer, n.",
+  "statement_latex": null,
+  "difficulty": 2,
+  "variables": [
+    "n"
+  ],
+  "assumptions": {
+    "n": {
+      "real": true
+    }
+  },
+  "estimated_minutes": 11,
+  "final_form": "solved_for:n",
+  "diagram_id": null,
+  "regents_ref": "A.CED.1",
+  "chain": [
+    {
+      "id": "set_up",
+      "expr": "n^2+n=132",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Write the product of n and n+1 as an equation."
+    },
+    {
+      "id": "standard_form",
+      "expr": "n^2+n-132=0",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Move everything to one side."
+    },
+    {
+      "id": "factor",
+      "expr": "(n+12)(n-11)=0",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "(n-12)(n+11)=0",
+          "message": "You've swapped which root gets which sign -- multiply back out and check against the trinomial."
+        }
+      ],
+      "description": "Factor the trinomial."
+    },
+    {
+      "id": "solve",
+      "expr": "n=11 or n=-12",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Apply the zero product property to each factor."
+    }
+  ]
+}

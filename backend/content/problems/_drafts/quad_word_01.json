@@ -1,0 +1,54 @@
+{
+  "id": "quad_word_01",
+  "topic_id": "quadratics",
+  "statement": "A rectangle's length is 3 feet more than its width. The area of the rectangle is 40 square feet. Find the width, w, in feet.",
+  "statement_latex": null,
+  "difficulty": 2,
+  "variables": [
+    "w"
+  ],
+  "assumptions": {
+    "w": {
+      "real": true
+    }
+  },
+  "estimated_minutes": 11,
+  "final_form": "solved_for:w",
+  "diagram_id": null,
+  "regents_ref": "A.CED.1",
+  "chain": [
+    {
+      "id": "set_up",
+      "expr": "w^2+3w=40",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Write the area equation: width times length equals area."
+    },
+    {
+      "id": "standard_form",
+      "expr": "w^2+3w-40=0",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Move everything to one side."
+    },
+    {
+      "id": "factor",
+      "expr": "(w+8)(w-5)=0",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "(w-8)(w+5)=0",
+          "message": "You've swapped which root gets which sign -- multiply back out and check against the trinomial."
+        }
+      ],
+      "description": "Factor the trinomial."
+    },
+    {
+      "id": "solve",
+      "expr": "w=5 or w=-8",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Apply the zero product property to each factor."
+    }
+  ]
+}

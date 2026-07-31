@@ -1,0 +1,40 @@
+{
+  "id": "quad_diffsquares_02",
+  "topic_id": "quadratics",
+  "statement": "Solve x^2 - 49 = 0 by factoring.",
+  "statement_latex": null,
+  "difficulty": 1,
+  "variables": [
+    "x"
+  ],
+  "assumptions": {
+    "x": {
+      "real": true
+    }
+  },
+  "estimated_minutes": 6,
+  "final_form": "solved_for:x",
+  "diagram_id": null,
+  "regents_ref": "A.SSE.3a",
+  "chain": [
+    {
+      "id": "factor",
+      "expr": "(x-7)(x+7)=0",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "(x-7)(x-7)=0",
+          "message": "This isn't a perfect-square trinomial -- a difference of squares a^2 - b^2 factors as (a-b)(a+b), with one plus and one minus."
+        }
+      ],
+      "description": "Recognize the difference of squares and factor."
+    },
+    {
+      "id": "solve",
+      "expr": "x=7 or x=-7",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Apply the zero product property to each factor."
+    }
+  ]
+}

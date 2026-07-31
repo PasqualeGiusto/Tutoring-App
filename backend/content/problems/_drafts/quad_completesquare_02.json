@@ -1,0 +1,59 @@
+{
+  "id": "quad_completesquare_02",
+  "topic_id": "quadratics",
+  "statement": "Solve x^2 - 6x - 16 = 0 by completing the square.",
+  "statement_latex": null,
+  "difficulty": 3,
+  "variables": [
+    "x"
+  ],
+  "assumptions": {
+    "x": {
+      "real": true
+    }
+  },
+  "estimated_minutes": 13,
+  "final_form": "solved_for:x",
+  "diagram_id": null,
+  "regents_ref": "A.REI.4b",
+  "chain": [
+    {
+      "id": "move_constant",
+      "expr": "x^2-6x=16",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Move the constant term to the right side."
+    },
+    {
+      "id": "complete_square",
+      "expr": "x^2-6x+9=25",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "x^2-6x+9=16",
+          "message": "Whatever you add to complete the square on the left, you must add to the right side too: 16 + 9 = 25, not 16."
+        }
+      ],
+      "description": "Add (-6/2)^2 = 9 to both sides."
+    },
+    {
+      "id": "factor_square",
+      "expr": "(x-3)^2=25",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Write the left side as a perfect square."
+    },
+    {
+      "id": "solve",
+      "expr": "x=8 or x=-2",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "x=8",
+          "message": "Taking the square root of both sides gives two cases -- don't drop the negative one."
+        }
+      ],
+      "description": "Take the square root of both sides (don't forget both roots) and isolate x."
+    }
+  ]
+}

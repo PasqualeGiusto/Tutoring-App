@@ -1,0 +1,33 @@
+{
+  "id": "quad_sqrt_03",
+  "topic_id": "quadratics",
+  "statement": "Solve (x-2)^2 = 25.",
+  "statement_latex": null,
+  "difficulty": 2,
+  "variables": [
+    "x"
+  ],
+  "assumptions": {
+    "x": {
+      "real": true
+    }
+  },
+  "estimated_minutes": 8,
+  "final_form": "solved_for:x",
+  "diagram_id": null,
+  "regents_ref": "A.REI.4b",
+  "chain": [
+    {
+      "id": "solve",
+      "expr": "x=7 or x=-3",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "x=5 or x=-5",
+          "message": "You took the square root correctly but forgot to add the 2 back -- x - 2 = +/-5 means x = 2 +/- 5, not x = +/-5."
+        }
+      ],
+      "description": "Take the square root of both sides (remember both roots), then add 2."
+    }
+  ]
+}

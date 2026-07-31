@@ -1,0 +1,59 @@
+{
+  "id": "quad_completesquare_01",
+  "topic_id": "quadratics",
+  "statement": "Solve x^2 + 8x + 7 = 0 by completing the square.",
+  "statement_latex": null,
+  "difficulty": 3,
+  "variables": [
+    "x"
+  ],
+  "assumptions": {
+    "x": {
+      "real": true
+    }
+  },
+  "estimated_minutes": 13,
+  "final_form": "solved_for:x",
+  "diagram_id": null,
+  "regents_ref": "A.REI.4b",
+  "chain": [
+    {
+      "id": "move_constant",
+      "expr": "x^2+8x=-7",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Move the constant term to the right side."
+    },
+    {
+      "id": "complete_square",
+      "expr": "x^2+8x+16=9",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "x^2+8x+16=-7",
+          "message": "Whatever you add to complete the square on the left, you must add to the right side too: -7 + 16 = 9, not -7."
+        }
+      ],
+      "description": "Add (8/2)^2 = 16 to both sides."
+    },
+    {
+      "id": "factor_square",
+      "expr": "(x+4)^2=9",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Write the left side as a perfect square."
+    },
+    {
+      "id": "solve",
+      "expr": "x=-1 or x=-7",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "x=-1",
+          "message": "Taking the square root of both sides gives two cases -- don't drop the negative one."
+        }
+      ],
+      "description": "Take the square root of both sides (don't forget both roots) and isolate x."
+    }
+  ]
+}

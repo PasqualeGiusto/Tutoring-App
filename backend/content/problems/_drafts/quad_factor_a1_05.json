@@ -1,0 +1,40 @@
+{
+  "id": "quad_factor_a1_05",
+  "topic_id": "quadratics",
+  "statement": "Solve x^2 - 7x - 8 = 0 by factoring.",
+  "statement_latex": null,
+  "difficulty": 1,
+  "variables": [
+    "x"
+  ],
+  "assumptions": {
+    "x": {
+      "real": true
+    }
+  },
+  "estimated_minutes": 6,
+  "final_form": "solved_for:x",
+  "diagram_id": null,
+  "regents_ref": "A.REI.4b",
+  "chain": [
+    {
+      "id": "factor",
+      "expr": "(x+1)(x-8)=0",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "(x-1)(x-8)=0",
+          "message": "You've swapped which root gets which sign -- multiply your factors back out and check the middle term against the original trinomial."
+        }
+      ],
+      "description": "Factor the quadratic into two binomials."
+    },
+    {
+      "id": "solve",
+      "expr": "x=-1 or x=8",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Apply the zero product property to each factor."
+    }
+  ]
+}

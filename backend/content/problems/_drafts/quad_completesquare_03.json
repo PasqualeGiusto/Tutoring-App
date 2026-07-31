@@ -1,0 +1,59 @@
+{
+  "id": "quad_completesquare_03",
+  "topic_id": "quadratics",
+  "statement": "Solve x^2 + 10x + 9 = 0 by completing the square.",
+  "statement_latex": null,
+  "difficulty": 3,
+  "variables": [
+    "x"
+  ],
+  "assumptions": {
+    "x": {
+      "real": true
+    }
+  },
+  "estimated_minutes": 13,
+  "final_form": "solved_for:x",
+  "diagram_id": null,
+  "regents_ref": "A.REI.4b",
+  "chain": [
+    {
+      "id": "move_constant",
+      "expr": "x^2+10x=-9",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Move the constant term to the right side."
+    },
+    {
+      "id": "complete_square",
+      "expr": "x^2+10x+25=16",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "x^2+10x+25=-9",
+          "message": "Whatever you add to complete the square on the left, you must add to the right side too: -9 + 25 = 16, not -9."
+        }
+      ],
+      "description": "Add (10/2)^2 = 25 to both sides."
+    },
+    {
+      "id": "factor_square",
+      "expr": "(x+5)^2=16",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Write the left side as a perfect square."
+    },
+    {
+      "id": "solve",
+      "expr": "x=-1 or x=-9",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "x=-1",
+          "message": "Taking the square root of both sides gives two cases -- don't drop the negative one."
+        }
+      ],
+      "description": "Take the square root of both sides (don't forget both roots) and isolate x."
+    }
+  ]
+}

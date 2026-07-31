@@ -1,0 +1,40 @@
+{
+  "id": "quad_factor_hard_01",
+  "topic_id": "quadratics",
+  "statement": "Solve 2x^2 + 7x + 3 = 0 by factoring.",
+  "statement_latex": null,
+  "difficulty": 3,
+  "variables": [
+    "x"
+  ],
+  "assumptions": {
+    "x": {
+      "real": true
+    }
+  },
+  "estimated_minutes": 12,
+  "final_form": "solved_for:x",
+  "diagram_id": null,
+  "regents_ref": "A.REI.4b",
+  "chain": [
+    {
+      "id": "factor",
+      "expr": "(2x+1)(x+3)=0",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "(2x+3)(x+1)=0",
+          "message": "Multiply that back out: it gives 2x^2 + 5x + 3, not 2x^2 + 7x + 3 -- the middle term doesn't match, so the factor pairing is wrong."
+        }
+      ],
+      "description": "Factor using the ac-method."
+    },
+    {
+      "id": "solve",
+      "expr": "x=-1/2 or x=-3",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Apply the zero product property to each factor."
+    }
+  ]
+}

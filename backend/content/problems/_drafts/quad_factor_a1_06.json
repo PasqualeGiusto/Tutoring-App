@@ -1,0 +1,40 @@
+{
+  "id": "quad_factor_a1_06",
+  "topic_id": "quadratics",
+  "statement": "Solve x^2 + 13x + 36 = 0 by factoring.",
+  "statement_latex": null,
+  "difficulty": 1,
+  "variables": [
+    "x"
+  ],
+  "assumptions": {
+    "x": {
+      "real": true
+    }
+  },
+  "estimated_minutes": 6,
+  "final_form": "solved_for:x",
+  "diagram_id": null,
+  "regents_ref": "A.REI.4b",
+  "chain": [
+    {
+      "id": "factor",
+      "expr": "(x+4)(x+9)=0",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "(x-4)(x-9)=0",
+          "message": "Check your signs: both factors need the sign flipped from what you wrote -- multiply your factors back out and compare to the original trinomial."
+        }
+      ],
+      "description": "Factor the quadratic into two binomials."
+    },
+    {
+      "id": "solve",
+      "expr": "x=-4 or x=-9",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Apply the zero product property to each factor."
+    }
+  ]
+}

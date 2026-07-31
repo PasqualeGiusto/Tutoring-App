@@ -1,0 +1,52 @@
+{
+  "id": "quad_gcf_02",
+  "topic_id": "quadratics",
+  "statement": "Solve 3x^2 + 3x - 18 = 0 by factoring.",
+  "statement_latex": null,
+  "difficulty": 2,
+  "variables": [
+    "x"
+  ],
+  "assumptions": {
+    "x": {
+      "real": true
+    }
+  },
+  "estimated_minutes": 9,
+  "final_form": "solved_for:x",
+  "diagram_id": null,
+  "regents_ref": "A.REI.4b",
+  "chain": [
+    {
+      "id": "divide_gcf",
+      "expr": "x**2 + x - 6=0",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "x**2 + x - 18=0",
+          "message": "You divided the x^2 and x terms by 3 but not the constant term -- divide every term on both sides by 3."
+        }
+      ],
+      "description": "Divide both sides by the greatest common factor, 3."
+    },
+    {
+      "id": "factor",
+      "expr": "(x+3)(x-2)=0",
+      "alternates": [],
+      "known_errors": [
+        {
+          "expr": "(x-3)(x+2)=0",
+          "message": "You've swapped which root gets which sign -- multiply back out and check against the reduced trinomial."
+        }
+      ],
+      "description": "Factor the reduced trinomial."
+    },
+    {
+      "id": "solve",
+      "expr": "x=-3 or x=2",
+      "alternates": [],
+      "known_errors": [],
+      "description": "Apply the zero product property to each factor."
+    }
+  ]
+}
